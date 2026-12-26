@@ -26219,6 +26219,8 @@
 		<Metadata name="CommonModule.RFIDСервер.Module" id="418f49d5-0fb9-437e-8e0d-0518290777b0.0" configVersion="ba5150cb951ab2488148caff909c3c5400000000"/>
 		<Metadata name="CommonModule.ZipАрхивыСлужебный" id="b92e2bb8-bd2f-42e3-8faa-b4a0dfec024b" configVersion="385886d5c2b775459ac3c2f7881a11f800000000"/>
 		<Metadata name="CommonModule.ZipАрхивыСлужебный.Module" id="b92e2bb8-bd2f-42e3-8faa-b4a0dfec024b.0" configVersion="f82a0cc0a827f44ca2f78d3215daaa5800000000"/>
+		<Metadata name="CommonModule._КонтрольДокументов" id="75b8124d-af06-4158-9c95-f29ed6ddfc65" configVersion="d273d56227845e408facd2dfe0cededd00000000"/>
+		<Metadata name="CommonModule._КонтрольДокументов.Module" id="75b8124d-af06-4158-9c95-f29ed6ddfc65.0" configVersion="b2436d63f1f0cf4c8b31d54420dd634400000000"/>
 		<Metadata name="CommonModule.АвтоматическоеЗаполнениеОтчетности" id="50119ac7-2a03-494b-8a34-17d61f305bd3" configVersion="67758bf0d704d349915a9dd8ef39af0800000000"/>
 		<Metadata name="CommonModule.АвтоматическоеЗаполнениеОтчетности.Module" id="50119ac7-2a03-494b-8a34-17d61f305bd3.0" configVersion="3851f186396b3d4dae0776d9ef19617b00000000"/>
 		<Metadata name="CommonModule.АвтоматическоеПолучениеЭДО" id="e34ce5bb-7403-45da-97a8-8aae337aaa84" configVersion="bd9e190c645db142864c5885bed2d70e00000000"/>
@@ -39374,7 +39376,7 @@
 		<Metadata name="CommonTemplate.ШтампЭлектроннойПодписиOfficeOpen.Template" id="faf89779-2290-4d37-b1ea-e81b1b79f74c.0" configVersion="a6baa6280314fa4881ac62b892f9b0f700000000"/>
 		<Metadata name="CommonTemplate.ЭталонИС" id="97197400-b866-48fa-a789-a2d0fe2906a0" configVersion="aecaae0554c0c74084be138eb013a0b000000000"/>
 		<Metadata name="CommonTemplate.ЭталонИС.Template" id="97197400-b866-48fa-a789-a2d0fe2906a0.0" configVersion="c6d0bafd7efe0445a1a63695e0c67c7d00000000"/>
-		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная" id="de29c81d-d880-419b-8f65-cc49813f0e9a" configVersion="8945bd9594c987478ec5d71bfa80a34f00000000"/>
+		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная" id="de29c81d-d880-419b-8f65-cc49813f0e9a" configVersion="a566125eb81cab448e68fac440c09c4d00000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.ClientApplicationInterface" id="dc6d7646-10e5-41e7-9723-e450f206df84.b" configVersion="8335e705cb229c45ae0ecf89acdf436e00000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.CommandInterface" id="dc6d7646-10e5-41e7-9723-e450f206df84.a" configVersion="a1da14cd8937ae4b9b065b086d22ed3a00000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.ExternalConnectionModule" id="dc6d7646-10e5-41e7-9723-e450f206df84.5" configVersion="d8bcd664f84f1a49b8ece5eb1af4c61900000000"/>
@@ -39386,7 +39388,7 @@
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.ManagedApplicationModule" id="dc6d7646-10e5-41e7-9723-e450f206df84.6" configVersion="2aa5a64bd8d0704eb5d5cb6826b16b7a00000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.MobileClientSignature" id="dc6d7646-10e5-41e7-9723-e450f206df84.10" configVersion="bb42286b83782144b9d58eb6a10804c300000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.OrdinaryApplicationModule" id="dc6d7646-10e5-41e7-9723-e450f206df84.0" configVersion="3692735acd54144d8b5fe2935f3838df00000000"/>
-		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.ParentConfigurations" id="dc6d7646-10e5-41e7-9723-e450f206df84.4" configVersion="579100c2ae3bdd45bcc4b55f8d74cec500000000"/>
+		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.ParentConfigurations" id="dc6d7646-10e5-41e7-9723-e450f206df84.4" configVersion="c4e15a1decb18443a4e02bf8e47bc82e00000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.SessionModule" id="dc6d7646-10e5-41e7-9723-e450f206df84.7" configVersion="c9b9b20cafcd5846b6ec1c9db9cf58e400000000"/>
 		<Metadata name="Configuration.УправлениеНебольшойФирмойУчебная.Splash" id="dc6d7646-10e5-41e7-9723-e450f206df84.2" configVersion="21d44d3051493141b46c46bb0d12c8b900000000"/>
 		<Metadata name="Constant.АвтоПодборНомеровГТД" id="38259fad-b8f3-4472-9593-45ecdacb52f3" configVersion="c7c1f8febd6361418843e5d0ee6e174600000000"/>
@@ -86696,6 +86698,7 @@
 			<Metadata name="Enum.ЮридическоеФизическоеЛицо.EnumValue.ЮридическоеЛицо" id="77747ef5-93df-4f72-b402-15f39835c884"/>
 			<Metadata name="Enum.ЮридическоеФизическоеЛицо.EnumValue.ФизическоеЛицо" id="ee13ee53-0892-4c8a-b8bf-14f66383816a"/>
 		</Metadata>
+		<Metadata name="EventSubscription._КонтрольСуммыПередЗаписью" id="f40d2af5-ef8d-4f87-bddf-4b1a417f73a1" configVersion="42404380f76463449d63eee50558f26000000000"/>
 		<Metadata name="EventSubscription.АвтономнаяРаботаПроверитьВозможностьЗаписиОбщихДанных" id="4e36184e-d818-4f38-9257-6d91d9cc85ae" configVersion="888fb7929898504c864550d1d8159b8e00000000"/>
 		<Metadata name="EventSubscription.АвтономнаяРаботаПроверитьВозможностьЗаписиОбщихДанныхДокумент" id="afcba8a1-5d3e-4a76-9be9-5fbda20d55bd" configVersion="7b51267e773d5045a125b24a2ad0b51300000000"/>
 		<Metadata name="EventSubscription.АвтономнаяРаботаПроверитьВозможностьЗаписиОбщихДанныхКонстанта" id="cbdc8d7e-b685-4c8d-9f47-d8bfb08300d4" configVersion="0b1c8439025d3342b628276da104814800000000"/>
