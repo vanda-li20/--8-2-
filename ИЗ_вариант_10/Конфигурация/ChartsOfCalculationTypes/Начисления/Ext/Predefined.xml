@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PredefinedData xmlns="http://v8.1c.ru/8.3/xcf/predef" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CalculationTypePredefinedItems" version="2.21">
+	<Item id="73433a0f-dab5-4db7-90ef-034a20f1a1fd">
+		<Name>КомпенсацияОбедов</Name>
+		<Code>002</Code>
+		<Description>Компенсация обедов</Description>
+		<ActionPeriodIsBase>false</ActionPeriodIsBase>
+	</Item>
+	<Item id="e7d3efc4-35d3-4f8c-a454-72040dbd6478">
+		<Name>ОплатаПоТарифу</Name>
+		<Code>001</Code>
+		<Description>Оплата по тарифу</Description>
+		<ActionPeriodIsBase>false</ActionPeriodIsBase>
+	</Item>
+	<Item id="6e1d20b4-498e-4c14-9b2a-46052b8d09c8">
+		<Name>Прогул</Name>
+		<Code>003</Code>
+		<Description>Прогул</Description>
+		<ActionPeriodIsBase>false</ActionPeriodIsBase>
+	</Item>
+</PredefinedData>

@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>Проводки</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СкладПолучатель</dataPath>
+			<field>СкладПолучатель</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<valueType>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Склады</v8:Type>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<valueType>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Номенклатура</v8:Type>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОтправленоКоличество</dataPath>
+			<field>ОтправленоКоличество</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>3</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОтправленоСумма</dataPath>
+			<field>ОтправленоСумма</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПолученоКоличество</dataPath>
+			<field>ПолученоКоличество</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>3</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПолученоСумма</dataPath>
+			<field>ПолученоСумма</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПотериКоличество</dataPath>
+			<field>ПотериКоличество</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>3</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПотериСумма</dataPath>
+			<field>ПотериСумма</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+ ВЫРАЗИТЬ(Проводки.СубконтоДт2 КАК Документ.Отправление).СкладПолучатель КАК СкладПолучатель,
+ Проводки.СубконтоДт1 КАК Номенклатура,
+ ВЫБОР КОГДА Проводки.Регистратор ССЫЛКА Документ.Отправление ТОГДА Проводки.Количество ИНАЧЕ 0 КОНЕЦ КАК ОтправленоКоличество,
+ ВЫБОР КОГДА Проводки.Регистратор ССЫЛКА Документ.Отправление ТОГДА Проводки.Сумма ИНАЧЕ 0 КОНЕЦ КАК ОтправленоСумма,
+ 0 КАК ПолученоКоличество, 0 КАК ПолученоСумма,
+ ВЫБОР КОГДА НЕ (Проводки.Регистратор ССЫЛКА Документ.Отправление) ТОГДА -Проводки.Количество ИНАЧЕ 0 КОНЕЦ КАК ПотериКоличество,
+ ВЫБОР КОГДА НЕ (Проводки.Регистратор ССЫЛКА Документ.Отправление) ТОГДА -Проводки.Сумма ИНАЧЕ 0 КОНЕЦ КАК ПотериСумма
+ИЗ РегистрБухгалтерии.БухгалтерскийУчет.ДвиженияССубконто(,,) КАК Проводки
+ГДЕ Проводки.Период &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОтчета, ДЕНЬ) И Проводки.СчетДт = ЗНАЧЕНИЕ(ПланСчетов.УчетТоваров.ТоварыВПути)
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ
+ ВЫРАЗИТЬ(Проводки.СубконтоКт2 КАК Документ.Отправление).СкладПолучатель,
+ Проводки.СубконтоКт1,
+ 0, 0,
+ ВЫБОР КОГДА Проводки.Регистратор ССЫЛКА Документ.Прибытие ТОГДА Проводки.Количество ИНАЧЕ 0 КОНЕЦ,
+ ВЫБОР КОГДА Проводки.Регистратор ССЫЛКА Документ.Прибытие ТОГДА Проводки.Сумма ИНАЧЕ 0 КОНЕЦ,
+ ВЫБОР КОГДА НЕ (Проводки.Регистратор ССЫЛКА Документ.Прибытие) ТОГДА Проводки.Количество ИНАЧЕ 0 КОНЕЦ,
+ ВЫБОР КОГДА НЕ (Проводки.Регистратор ССЫЛКА Документ.Прибытие) ТОГДА Проводки.Сумма ИНАЧЕ 0 КОНЕЦ
+ИЗ РегистрБухгалтерии.БухгалтерскийУчет.ДвиженияССубконто(,,) КАК Проводки
+ГДЕ Проводки.Период &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОтчета, ДЕНЬ) И Проводки.СчетКт = ЗНАЧЕНИЕ(ПланСчетов.УчетТоваров.ТоварыВПути)</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ОтправленоКоличество</dataPath>
+		<expression>Сумма(ОтправленоКоличество)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОтправленоСумма</dataPath>
+		<expression>Сумма(ОтправленоСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПолученоКоличество</dataPath>
+		<expression>Сумма(ПолученоКоличество)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПолученоСумма</dataPath>
+		<expression>Сумма(ПолученоСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПотериКоличество</dataPath>
+		<expression>Сумма(ПотериКоличество)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПотериСумма</dataPath>
+		<expression>Сумма(ПотериСумма)</expression>
+	</totalField>
+	<parameter>
+		<name>ДатаОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>На дату</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">2010-02-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Недошедшие товары</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СкладПолучатель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОтправленоКоличество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОтправленоСумма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПолученоКоличество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПолученоСумма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПотериКоличество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПотериСумма</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ДатаОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">2010-02-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>03bbde0a-ad97-4d3f-a242-3b2ceee8c5dc</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>СкладПолучатель</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Номенклатура</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
